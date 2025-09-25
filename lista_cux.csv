@@ -1,0 +1,8 @@
+rulname,titulo_corto,disparador,respuesta_esperada
+01. CU01CUX01 - Usina del Arte,Usina del Arte,"¡Hola, Boti! Me gustaría conocer todo sobre la Usina del Arte. 🙂; Usina del Arte",La *Usina del Arte* es un punto de encuentro para la cultura y la innovación. 
+02. CU01CUX02 - Museos (ON),Museos,museos; quiero ir a un museo,"La Ciudad tiene un montón de *museos* para que disfrutes. 
+ "
+05. CU01CUX05 - Museo de Arte Moderno,Museo Moderno,"Museo Moderno ; Usina del Arte","El *Museo Moderno* tiene obras de artistas como Juan Carlos Castagnino y León Ferrari. 🎨
+"
+06. CU01CUX06 - Buenos Aires Museo -Recorrido general,Buenos Aires Museo,"¡Hola, Boti! Quiero recorrer el BAM. 🏛 ; Hey Boti! I want to visit BAM. 🏛","Qué bueno que te interese la historia de mi ciudad. 🧐
+"

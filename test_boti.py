@@ -23,7 +23,7 @@ driver.implicitly_wait(10)
 
 # Lee el archivo CSV con los datos de prueba
 # Solo se necesita la columna 'disparadores'
-contact_df = pd.read_csv('CUX-QA-ViolenciaLaboral.csv')
+contact_df = pd.read_csv('solicitudes-test-dispas.csv')
 
 # Define el nombre del contacto (el chatbot) para las pruebas
 contact_name = "Buenos Aires Ciudad"
@@ -48,8 +48,8 @@ time.sleep(2)
 # --- CONFIGURACIÓN DE RESPUESTAS ESPERADAS ESTÁTICAS ---
 # Los valores para la validación son ahora estáticos y no se leen del CSV
 # Se normalizan de inmediato para asegurar una comparación consistente
-static_expected_response = 'Si no te pagaron el sueldo, te echaron sin causa o viviste una situación de violencia laboral, te podemos ayudar.'.strip().lower()
-static_short_title = 'Violencia laboral'.strip().lower()
+static_expected_response = 'Desde acá podés hacer un reclamo si encontrás:'.strip().lower()
+static_short_title = 'Solicitudes'.strip().lower()
 
 # --- INICIO DEL CICLO PRINCIPAL DE PRUEBAS ---
 # Itera sobre cada fila (cada prueba) en el DataFrame
@@ -60,7 +60,7 @@ for index, contact in contact_df.iterrows():
     
     # 1. Localiza y hace clic en el botón de los 3 puntos (menú del chat)
     three_dots_button = WebDriverWait(driver, 10).until(
-        EC.element_to_be_clickable((By.XPATH, '//*[@id="main"]/header/div[3]/div/div[2]/div/button/span'))
+        EC.element_to_be_clickable((By.XPATH, '//*[@id="main"]/header/div[3]/div/div[2]/div/span/div/div/div[1]/div[1]/span'))
     )
     three_dots_button.click()
     time.sleep(1)
@@ -73,8 +73,8 @@ for index, contact in contact_df.iterrows():
     time.sleep(1)
 
     # 3. Localiza y hace clic en el botón de confirmación "Vaciar Chat" en el modal
-    confirm_clear_button = WebDriverWait(driver, 10).until(
-        EC.element_to_be_clickable((By.XPATH, '//*[@id="app"]/div[1]/span[2]/div/div/div/div/div/div/div[2]/div/button[2]/div/div'))
+    confirm_clear_button = WebDriverWait(driver, 60).until(
+        EC.element_to_be_clickable((By.XPATH, '//*[@id="app"]/div[1]/span[2]/div/div/div/div/div/div/div[2]/div/div[2]/div/div[1]/div/span'))
     )
     confirm_clear_button.click()
     time.sleep(2)
@@ -99,7 +99,7 @@ for index, contact in contact_df.iterrows():
     # Captura el primer mensaje que llega como respuesta del bot
     # WebDriverWait espera hasta 10 segundos a que el elemento con el XPATH aparezca
     bot_response_element = WebDriverWait(driver, 10).until(
-        EC.presence_of_element_located((By.XPATH, '//*[@id="main"]/div[2]/div/div[2]/div[2]/div[4]/div[1]/div/div/div/div/div[1]/div[1]/div[1]/div/div/div[1]/div/span[1]/span'))
+        EC.presence_of_element_located((By.XPATH, '//*[@id="main"]/div[2]/div/div[2]/div[2]/div[5]/div[1]/div/div/div/div/div[1]/div[1]/div[1]/div'))
     )
 
     # Extrae el texto del elemento de la respuesta del bot y lo normaliza
