@@ -1,0 +1,8 @@
+rulname,titulo_corto,disparador,respuesta_esperada
+01. CU01CUX01 - Usina del Arte,Usina del Arte,"¿Dónde ver obras de arte? ; ¡Hola, Boti! Me gustaría conocer todo sobre la Usina del Arte. 🙂 ; Telepase ; Multas ; Estacionamiento ; Turno ; No ; Ahora ; Espero ; Hola, Boti. ; Blanqueo de cuenta miBA ; Turno medico ; Turnos ; Cancelar ; ¡Hola, Boti! Quiero chatear con vos. 😊 ; Cancelar Turno Salud ; Chatear con operador ; Salud ; Listo ; multa ; Buenas tardes ; Cambiar fecha ; Turno médico ; Renovar licencia ; ¡Hola Boti! Quiero hacerte una consulta ?? ; ¡Hola, Boti! Quiero solicitar una partida, ¿me ayudás? ; Chau ; Buen dia ; Hola Boti ; Buen día ; Donde estacionar ; partida de nacimiento ; Vtv ; Consulta ; Paseo ; nada ; Registro de conducir ; Quiero hablar con alguien ; Subsidio habitacional ; Hola buenos dias ; Renovar registro ; Comprobante o plan de pago vencido ; Fin ; Quiero sacar turno ; turno parque roca",La *Usina del Arte* es un punto de encuentro para la cultura y la innovación. 
+02. CU01CUX02 - Museos (ON),Museos,"museos ; quiero ir a un museo" ,"La Ciudad tiene un montón de *museos* para que disfrutes. 
+ "
+05. CU01CUX05 - Museo de Arte Moderno,Museo Moderno,"Museo Moderno ; Usina del Arte","El *Museo Moderno* tiene obras de artistas como Juan Carlos Castagnino y León Ferrari. 🎨
+"
+06. CU01CUX06 - Buenos Aires Museo -Recorrido general,Buenos Aires Museo,"Hola ; Infracciones ; Paso;estacionar ; Gracias ","Qué bueno que te interese la historia de mi ciudad. 🧐
+"

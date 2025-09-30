@@ -1,9 +1,0 @@
-rulname,estado,observaciones,disparador
-01. cu01cux01 - usina del arte,APROBADO,Match directo,"¡hola, boti! me gustaría conocer todo sobre la usina del arte."
-01. cu01cux01 - usina del arte,APROBADO,Match directo,usina del arte
-02. cu01cux02 - museos (on),APROBADO,Menú dinámico,museos
-02. cu01cux02 - museos (on),APROBADO,Match directo,quiero ir a un museo
-05. cu01cux05 - museo de arte moderno,APROBADO,Menú dinámico,museo moderno
-05. cu01cux05 - museo de arte moderno,FALLIDO,No coincide con ninguna respuesta esperada,usina del arte
-06. cu01cux06 - buenos aires museo -recorrido general,FALLIDO,No coincide con ninguna respuesta esperada,"¡hola, boti! quiero recorrer el bam."
-06. cu01cux06 - buenos aires museo -recorrido general,DESAPROBADO,Corresponde a: 01. cu01cux01 - usina del arte,hey boti! i want to visit bam.

@@ -12,22 +12,28 @@ import unicodedata
 
 # Configuración del driver de Chrome para Selenium
 options = webdriver.ChromeOptions()
-# Añade el path del perfil de Chrome para que no necesites escanear el QR cada vez
-options.add_argument("user-data-dir=C:\\Users\\ulise\\AppData\\Local\\Google\\Chrome\\User Data\\Default")
+# Añade el path del perfil de Chrome para que no necesites escanear el QR cada vez C:\Users\23939710019\AppData\Local\Google\Chrome\User Data\Profile 8
+options.add_argument("user-data-dir=C:\\Users\\23939710019\\AppData\\Local\\Google\\Chrome\\User Data\\Profile 8")
 options.add_argument("--log-level=3")
 # Inicializa el driver de Chrome con las opciones configuradas
 driver = webdriver.Chrome(options=options)
 
 # Abre la página de WhatsApp Web y espera a que cargue
+
+# Abrir WhatsApp Web y SharePoint en dos pestañas al inicio
+
 driver.get('https://web.whatsapp.com/')
+driver.execute_script("window.open('https://gcaba.sharepoint.com/sites/SSCIUI_DGCDI-Canal_Boti/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FSSCIUI%5FDGCDI%2DCanal%5FBoti%2FDocumentos%20compartidos%2FBoti%2FCHATBOT%202025%2F01%2E%20Flujos%20de%20Contenido&viewid=d58eeba9%2D32b0%2D4814%2Dbcfc%2De4c83258aba0&newTargetListUrl=%2Fsites%2FSSCIUI%5FDGCDI%2DCanal%5FBoti%2FDocumentos%20compartidos&viewpath=%2Fsites%2FSSCIUI%5FDGCDI%2DCanal%5FBoti%2FDocumentos%20compartidos%2FForms%2FAllItems%2Easpx&view=7', '_blank');")
+# Volver a la pestaña principal de WhatsApp antes de iniciar el test
+driver.switch_to.window(driver.window_handles[0])
 
 # Espera explícita hasta que el panel lateral esté presente (máx 60 segundos)
-WebDriverWait(driver, 120).until(
+WebDriverWait(driver, 60).until(
     EC.presence_of_element_located((By.ID, "side"))
 )
 
 # Lee el archivo CSV con todos los datos de prueba
-contact_df = pd.read_csv('lista_cux.csv')
+contact_df = pd.read_csv('lista_dispas_cux.csv')
 
 # Define el nombre del contacto (el chatbot) para las pruebas
 contact_name = "Buenos Aires Ciudad"
@@ -72,6 +78,7 @@ def enviar_mensaje_y_obtener_respuesta(mensaje):
         # Localiza el cuadro de texto para escribir un nuevo mensaje
         message_box = driver.find_element(By.XPATH, '//*[@id="main"]/footer/div[1]/div/span/div/div[2]/div/div[3]/div[1]/p')
         message_box.clear()
+        message_box.send_keys(Keys.ENTER)
         message_box.send_keys(mensaje)
         message_box.send_keys(Keys.ENTER)
         
@@ -194,11 +201,9 @@ for index, row in contact_df.iterrows():
         # Limpiar y normalizar espacios y caracteres unicode
         respuesta_bot_limpia = limpiar_espacios_y_unicode(respuesta_bot_limpia)
         respuesta_esperada = limpiar_espacios_y_unicode(respuesta_esperada)
-        
-        #print(f"    Respuesta del bot: '{respuesta_bot}'") # Mostrar la respuesta original
-        #rint(f"    Respuesta normalizada: '{respuesta_bot_normalizada}'") # Mostrar la respuesta normalizada
-        print(f"    Respuesta limpia: '{respuesta_bot_limpia}'") # Mostrar la respuesta limpia
         print(f"    Respuesta esperada normalizada: '{respuesta_esperada}'")
+        print(f"    Respuesta bot limpia: '{respuesta_bot_limpia}'") # Mostrar la respuesta limpia
+       
         
         # Lógica de validación
         estado = 'FALLIDO'
@@ -222,10 +227,43 @@ for index, row in contact_df.iterrows():
                     break
             if match_rulname:
                 estado = 'DESAPROBADO'
-                observaciones = f'Corresponde a: {match_rulname}'
+                observaciones = f'Lleva a: {match_rulname}'
             else:
                 estado = 'FALLIDO'
-                observaciones = 'No coincide con ninguna respuesta esperada'
+
+                # Cambiar a la pestaña de SharePoint (siempre la segunda)
+                sharepoint_url = "https://gcaba.sharepoint.com/sites/SSCIUI_DGCDI-Canal_Boti/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FSSCIUI%5FDGCDI%2DCanal%5FBoti%2FDocumentos%20compartidos%2FBoti%2FCHATBOT%202025%2F01%2E%20Flujos%20de%20Contenido&viewid=d58eeba9%2D32b0%2D4814%2Dbcfc%2De4c83258aba0&newTargetListUrl=%2Fsites%2FSSCIUI%5FDGCDI%2DCanal%5FBoti%2FDocumentos%20compartidos&viewpath=%2Fsites%2FSSCIUI%5FDGCDI%2DCanal%5FBoti%2FDocumentos%20compartidos%2FForms%2FAllItems%2Easpx&view=7"
+                driver.switch_to.window(driver.window_handles[1])
+
+                # Esperar a que el buscador esté presente
+                try:
+                    buscador = WebDriverWait(driver, 20).until(
+                        EC.presence_of_element_located((By.XPATH, '//*[@id="sbcId"]/form/input'))
+                    )
+                    buscador.click()
+                    # Limpiar el buscador completamente (seleccionar todo y borrar)
+                    buscador.send_keys(Keys.CONTROL, 'a')
+                    buscador.send_keys(Keys.BACKSPACE)
+                    buscador.clear()
+                    # Copiar el texto al portapapeles y pegar con Ctrl+V
+                    import pyperclip
+                    pyperclip.copy(limpiar_respuesta_bot(respuesta_bot))
+                    buscador.send_keys(Keys.CONTROL, 'v')
+                    time.sleep(5)
+                    # No presionar Enter, solo esperar a que aparezca la etiqueta rulname
+                    rulname_element = WebDriverWait(driver, 20).until(
+                        EC.presence_of_element_located((By.XPATH, '/html/body/div[1]/div/div/div[1]/div/div[1]/div[2]/div/div/div/div/div/div[2]/div/div/div/form/div/span/div/ul/li[2]/div/div/a/div[2]/div/span[1]/span'))
+                    )
+                    rulname_sharepoint = rulname_element.text.strip()
+                except Exception as e:
+                    rulname_sharepoint = f"No se pudo obtener rulname: {str(e)}"
+
+                # Volver a la pestaña principal de WhatsApp
+                driver.switch_to.window(driver.window_handles[0])
+
+                observaciones = (
+                    f"Rulname SharePoint: '{rulname_sharepoint}'"
+                )
         
         # Guardar resultado en el orden solicitado
         resultado = {
@@ -246,7 +284,7 @@ for index, row in contact_df.iterrows():
 df_resultados = pd.DataFrame(resultados_detallados)
 
 # Guardar resultados en CSV
-df_resultados.to_csv('resultados_test.csv', index=False, encoding='utf-8')
+df_resultados.to_csv('resultados_test_ dispas.csv', index=False, encoding='utf-8')
 
 # Mostrar resumen final
 print("\n" + "=" * 60)
@@ -265,31 +303,30 @@ print(f"Desaprobadas: {desaprobadas} ({(desaprobadas/total_pruebas)*100:.1f}%)")
 print(f"Fallidas: {fallidas} ({(fallidas/total_pruebas)*100:.1f}%)")
 print(f"Errores: {errores} ({(errores/total_pruebas)*100:.1f}%)")
 
-print(f"\nResultados guardados en: 'resultados_test.csv'")
+print(f"\nResultados guardados en: 'resultados_test_ dispas.csv'")
 
 # Mostrar casos aprobados
 if aprobadas > 0:
     print(f"\n--- CASOS APROBADOS ---")
     casos_aprobados = df_resultados[df_resultados['estado'] == 'APROBADO']
     for _, caso in casos_aprobados.iterrows():
-        print(f"• {caso['rulname']} - Disparador: '{caso['disparador']}'")
+        print(f"• {caso['rulname']} - {caso['observaciones']} - Disparador: '{caso['disparador']}'")
 
 # Mostrar casos desaprobados
 if desaprobadas > 0:
     print(f"\n--- CASOS DESAPROBADOS ---")
     casos_desaprobados = df_resultados[df_resultados['estado'] == 'DESAPROBADO']
     for _, caso in casos_desaprobados.iterrows():
-        print(f"• {caso['rulname']} - Disparador: '{caso['disparador']}'")
-        print(f"  Observaciones: {caso['observaciones']}")
+        print(f"• {caso['rulname']} - {caso['observaciones']} - Disparador: '{caso['disparador']}'")
 
 # Mostrar casos fallidos
 if fallidas > 0:
     print(f"\n--- CASOS FALLIDOS PARA REVISIÓN ---")
     casos_fallidos = df_resultados[df_resultados['estado'] == 'FALLIDO']
     for _, caso in casos_fallidos.iterrows():
-        print(f"• {caso['rulname']} - Disparador: '{caso['disparador']}'")
-        print(f"  Observaciones: {caso['observaciones']}")
+        print(f"• {caso['rulname']} - {caso['observaciones']} - Disparador: '{caso['disparador']}'")
 
 # Cierra el navegador
 driver.quit()
 print("Pruebas completadas y navegador cerrado.")
+
