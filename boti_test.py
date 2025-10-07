@@ -55,14 +55,14 @@ def limpiar_chat():
 
         # 2. Localiza y hace clic en la opción "Vaciar Chat"
         clear_chat_option = WebDriverWait(driver, 10).until(
-            EC.element_to_be_clickable((By.XPATH, '//*[@id="app"]/div[1]/span[6]/div/ul/div/div/div[7]/li/div'))
+            EC.element_to_be_clickable((By.XPATH, '//*[@id="app"]/div[1]/div/span[6]/div/ul/div/div/div[8]/li/div/span'))
         )
         clear_chat_option.click()
         time.sleep(1)
 
         # 3. Localiza y hace clic en el botón de confirmación "Vaciar Chat" en el modal
         confirm_clear_button = WebDriverWait(driver, 60).until(
-            EC.element_to_be_clickable((By.XPATH, '//*[@id="app"]/div[1]/span[2]/div/div/div/div/div/div/div[2]/div/div[2]/div/div[1]/div/span'))
+            EC.element_to_be_clickable((By.XPATH, '//*[@id="app"]/div[1]/div/span[2]/div/div/div/div/div/div/div[2]/div/div[2]/div/div[1]/div/span'))
         )
         confirm_clear_button.click()
         time.sleep(2)
@@ -87,7 +87,7 @@ def enviar_mensaje_y_obtener_respuesta(mensaje):
 
         # Captura la respuesta del bot
         bot_response_element = WebDriverWait(driver, 10).until(
-            EC.presence_of_element_located((By.XPATH, '//*[@id="main"]/div[2]/div/div[2]/div[2]/div[5]/div[1]/div/div/div/div/div[1]/div[1]/div[1]/div'))
+            EC.presence_of_element_located((By.XPATH, '//*[@id="main"]/div[2]/div/div/div[2]/div[2]/div[4]/div/div/div/div/div/div[1]/div[1]/div[1]/div/div[1]/div/span[1]'))
         )
 
         return bot_response_element.text.strip()
