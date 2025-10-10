@@ -1,1 +1,10 @@
-
+rulname,estado,observaciones,disparador
+01. cu01cux01 - usina del arte,APROBADO,Match directo,"¡hola, boti! me gustaría conocer todo sobre la usina del arte."
+01. cu01cux01 - usina del arte,APROBADO,Match directo,usina del arte
+01. cu01cux01 - usina del arte,APROBADO,Menú dinámico,lugares para ver obras de arte
+02. cu01cux02 - museos (on),APROBADO,Match directo,museos
+02. cu01cux02 - museos (on),APROBADO,Match directo,quiero ir a un museo
+05. cu01cux05 - museo de arte moderno,APROBADO,Match directo,museo moderno
+05. cu01cux05 - museo de arte moderno,DESAPROBADO,Muestra: 01. cu01cux01 - usina del arte,usina del arte
+05. cu01cux05 - museo de arte moderno,FALLIDO,Rulname SharePoint: '12. TUR01CUX12 Turnera de Infracciones.docx',infracciones
+05. cu01cux05 - museo de arte moderno,FALLIDO,Rulname SharePoint: 'TUR00CUX02 SAP Turnos.docx',turno

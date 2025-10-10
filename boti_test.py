@@ -87,7 +87,7 @@ def enviar_mensaje_y_obtener_respuesta(mensaje):
 
         # Captura la respuesta del bot
         bot_response_element = WebDriverWait(driver, 10).until(
-            EC.presence_of_element_located((By.XPATH, '//*[@id="main"]/div[2]/div/div/div[2]/div[2]/div[4]/div/div/div/div/div/div[1]/div[1]/div[1]/div/div[1]/div/span[1]'))
+            EC.presence_of_element_located((By.XPATH, '//*[@id="main"]/div[2]/div/div/div[2]/div[2]/div[5]/div[1]/div/div/div/div/div[1]/div[1]/div[1]/div/div[1]/div/span[1]'))
         )
 
         return bot_response_element.text.strip()
@@ -97,24 +97,29 @@ def enviar_mensaje_y_obtener_respuesta(mensaje):
 #enviar comandos
 def comandos():
     try:
-        # Localiza el cuadro de texto para escribir un nuevo mensaje
-        message_box = driver.find_element(By.XPATH, '//*[@id="main"]/footer/div[1]/div/span/div/div[2]/div/div[3]/div[1]/p')
-        message_box.clear()
-        message_box.send_keys(Keys.ENTER)
-        message_box.send_keys("@reset_user")
-        message_box.send_keys(Keys.ENTER)
-        message_box = driver.find_element(By.XPATH, '//*[@id="main"]/footer/div[1]/div/span/div/div[2]/div/div[3]/div[1]/p')
-        message_box.clear()
-        message_box.send_keys(Keys.ENTER)
-        message_box.send_keys("@clean")
-        message_box.send_keys(Keys.ENTER)
-        
-        # Captura la respuesta del bot
-        bot_response_element = WebDriverWait(driver, 10).until(
-            EC.presence_of_element_located((By.XPATH, '//*[@id="main"]/div[2]/div/div/div[2]/div[2]/div[4]/div/div/div/div/div/div[1]/div[1]/div[1]/div/div[1]/div/span[1]/span'))
-        )
-
-        return bot_response_element.text.strip()
+        while True:
+            # Localiza el cuadro de texto para escribir un nuevo mensaje
+            message_box = driver.find_element(By.XPATH, '//*[@id="main"]/footer/div[1]/div/span/div/div[2]/div/div[3]/div[1]/p')
+            message_box.clear()
+            message_box.send_keys(Keys.ENTER)
+            message_box.send_keys("@reset_user")
+            message_box.send_keys(Keys.ENTER)
+            message_box = driver.find_element(By.XPATH, '//*[@id="main"]/footer/div[1]/div/span/div/div[2]/div/div[3]/div[1]/p')
+            message_box.clear()
+            message_box.send_keys(Keys.ENTER)
+            message_box.send_keys("@clean")
+            message_box.send_keys(Keys.ENTER)
+            # Captura la respuesta del bot
+            bot_response_element = WebDriverWait(driver, 15).until(
+                EC.presence_of_element_located((By.XPATH, '//*[@id="main"]/div[2]/div/div/div[2]/div[2]/div[5]/div/div/div/div/div/div[1]/div[1]/div[1]/div/div[1]/div/span[1]'))
+            )
+            respuesta = bot_response_element.text.strip()
+            if normalizar_texto(respuesta) == ".":
+                return respuesta
+            else:
+                print(f"Respuesta tras comandos: '{respuesta}'. Reintentando...")
+                # Repite el envío de comandos
+                continue
     except Exception as e:
         print(f"Error al enviar comando o capturar respuesta: {str(e)}")
         return None
@@ -229,8 +234,8 @@ for index, row in contact_df.iterrows():
         # Limpiar y normalizar espacios y caracteres unicode
         respuesta_bot_limpia = limpiar_espacios_y_unicode(respuesta_bot_limpia)
         respuesta_esperada = limpiar_espacios_y_unicode(respuesta_esperada)
-        print(f"    Respuesta esperada normalizada: '{respuesta_esperada}'")
-        print(f"    Respuesta bot limpia: '{respuesta_bot_limpia}'") # Mostrar la respuesta limpia
+        print(f"    R. Esperada: '{respuesta_esperada}'")
+        print(f"    R. Recibida: '{respuesta_bot_limpia}'") # Mostrar la respuesta limpia
        
         
         # Lógica de validación
@@ -255,7 +260,7 @@ for index, row in contact_df.iterrows():
                     break
             if match_rulname:
                 estado = 'DESAPROBADO'
-                observaciones = f'Lleva a: {match_rulname}'
+                observaciones = f'Muestra: {match_rulname}'
             else:
                 estado = 'FALLIDO'
 
