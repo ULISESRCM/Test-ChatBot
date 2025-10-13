@@ -1,6 +1,15 @@
 rulname,titulo_corto,disparador,respuesta_esperada
-01. CU01CUX01 - Usina del Arte,Usina del Arte,"¡Hola, Boti! Me gustaría conocer todo sobre la Usina del Arte. 🙂; Usina del arte ; lugares para ver obras de arte ",La *Usina del Arte* es un punto de encuentro para la cultura y la innovación. 
-02. CU01CUX02 - Museos (ON),Museos,"museos ; quiero ir a un museo" ,"La Ciudad tiene un montón de *museos* para que disfrutes. 
+01. SA00CUX01 - Superapertura Salud,Salud,salud ; necesito medicamentos ; Estoy enfermo; voy a dar a luz,"Acá te puedo ayudar con temas de *salud*, como: 
+
+ 
+📅 Sacar turnos médicos. 
+ 
+💉 Consultar el calendario de vacunación. 
+ 
+
+🏥 Conocer dónde atenderte. "
+01. CU01CUX01 - Usina del Arte,Usina del Arte,"¡Hola, Boti! Me gustaría conocer todo sobre la Usina del Arte. 🙂; Usina del arte ; lugares para ver obras de arte",La *Usina del Arte* es un punto de encuentro para la cultura y la innovación. 
+02. CU01CUX02 - Museos (ON),Museos,museos ; quiero ir a un museo,"La Ciudad tiene un montón de *museos* para que disfrutes. 
  "
-05. CU01CUX05 - Museo de Arte Moderno,Museo Moderno,"Museo Moderno ; Usina del Arte ; Infracciones ; Turno","El *Museo Moderno* tiene obras de artistas como Juan Carlos Castagnino y León Ferrari. 🎨
+05. CU01CUX05 - Museo de Arte Moderno,Museo Moderno,Museo Moderno ; Usina del Arte ; Infracciones ; Turno,"El *Museo Moderno* tiene obras de artistas como Juan Carlos Castagnino y León Ferrari. 🎨
 "

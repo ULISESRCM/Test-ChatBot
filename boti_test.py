@@ -247,7 +247,7 @@ for index, row in contact_df.iterrows():
             estado = 'APROBADO'
             observaciones = 'Match directo'
         # Segunda validación: Respuesta contiene el título corto (menú dinámico)
-        elif titulo_corto in respuesta_bot_limpia:
+        elif re.search(r'\b[A-Z]\.\s+' + re.escape(titulo_corto) + r'\b', respuesta_bot_limpia, re.IGNORECASE):
             estado = 'APROBADO'
             observaciones = 'Menú dinámico'
         # Tercera validación: ¿La respuesta coincide con la respuesta esperada de otro caso?
@@ -282,7 +282,7 @@ for index, row in contact_df.iterrows():
                     import pyperclip
                     pyperclip.copy(limpiar_respuesta_bot(respuesta_bot))
                     buscador.send_keys(Keys.CONTROL, 'v')
-                    time.sleep(5)
+                    time.sleep(6)
                     # No presionar Enter, solo esperar a que aparezca la etiqueta rulname
                     rulname_element = WebDriverWait(driver, 20).until(
                         EC.presence_of_element_located((By.XPATH, '/html/body/div[1]/div/div/div[1]/div/div[1]/div[2]/div/div/div/div/div/div[2]/div/div/div/form/div/span/div/ul/li[2]/div/div/a/div[2]/div/span[1]/span'))
@@ -303,10 +303,8 @@ for index, row in contact_df.iterrows():
             'rulname': rulname,
             'estado': estado,
             'observaciones': observaciones,
-            #'titulo_corto': titulo_corto,
             'disparador': disparador,
-            #'respuesta_esperada': respuesta_esperada,  # versión limpia
-            #'respuesta_bot': respuesta_bot_limpia       # versión limpia
+                # versión limpia
         }
         resultados_detallados.append(resultado)
         

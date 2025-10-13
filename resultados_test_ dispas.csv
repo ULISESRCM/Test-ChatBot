@@ -1,4 +1,8 @@
 rulname,estado,observaciones,disparador
+01. sa00cux01 - superapertura salud,FALLIDO,Rulname SharePoint: 'EP05CUX02 Estaciones saludables.docx',salud
+01. sa00cux01 - superapertura salud,APROBADO,Match directo,necesito medicamentos
+01. sa00cux01 - superapertura salud,APROBADO,Menú dinámico,estoy enfermo
+01. sa00cux01 - superapertura salud,FALLIDO,Rulname SharePoint: 'CO12CUX01 Cortes de Luz.docx',voy a dar a luz
 01. cu01cux01 - usina del arte,APROBADO,Match directo,"¡hola, boti! me gustaría conocer todo sobre la usina del arte."
 01. cu01cux01 - usina del arte,APROBADO,Match directo,usina del arte
 01. cu01cux01 - usina del arte,APROBADO,Menú dinámico,lugares para ver obras de arte
